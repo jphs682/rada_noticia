@@ -2,7 +2,7 @@
 
 Aplicação web para agregação e monitoramento de notícias. O sistema reúne publicações de diferentes fontes e permite acompanhar assuntos por palavras-chave.
 
-> Situação: planejamento e documentação. As tecnologias e funcionalidades são propostas iniciais e serão validadas durante a implementação.
+> Situação: planejamento e documentação. As tecnologias, limites e preços dos planos são propostas iniciais e serão validadas durante a implementação.
 
 ## Objetivos
 - Reunir notícias de diferentes fontes em uma interface.
@@ -16,7 +16,17 @@ Aplicação web para agregação e monitoramento de notícias. O sistema reúne 
 - Cada usuário terá seus próprios monitoramentos, palavras-chave, favoritos e preferências.
 - Alertas por dois canais: notificações internas e e-mail, com preferências configuráveis.
 - A primeira integração será com NewsData.io; a arquitetura ficará preparada para outros provedores.
-- Modelo financeiro híbrido: consulta pública gratuita e recursos avançados Premium, após validação de custos e demanda.
+- Modelo financeiro híbrido: notícias públicas gratuitas e quatro níveis de uso — Gratuito, Plus, Pro e Elite — com recursos e limites progressivos, sujeitos à validação de custos e demanda.
+
+## Planos propostos
+| Plano | Preço mensal de referência | Monitoramentos | Palavras-chave por monitor |
+|---|---:|---:|---:|
+| Gratuito | R$ 0 | 3 | 5 |
+| Plus | R$ 14,90 | 15 | 10 |
+| Pro | R$ 24,90 | 40 | 15 |
+| Elite | R$ 34,90 | 100 | 20 |
+
+Os planos pagos também terão cotas progressivas de e-mail, histórico e recursos avançados. Preços e limites são hipóteses aprovadas para planejamento, não oferta comercial vigente. Ver [sustentabilidade financeira](docs/09-sustentabilidade-financeira.md).
 
 ## Stack proposta
 | Camada | Tecnologia |
@@ -43,7 +53,7 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 - [Roadmap](docs/06-roadmap.md)
 - [Decisões técnicas](docs/07-decisoes-tecnicas.md)
 - [Decisões de produto e notificações](docs/08-decisoes-produto-e-notificacoes.md)
-- [Sustentabilidade financeira](docs/09-sustentabilidade-financeira.md)
+- [Sustentabilidade financeira e planos](docs/09-sustentabilidade-financeira.md)
 
 ## Princípios
 1. Proteger credenciais e dados dos usuários.
