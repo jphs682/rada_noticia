@@ -3,7 +3,7 @@
 ## Estilo arquitetural
 O Radar de Notícias utilizará arquitetura cliente-servidor. O backend será um monólito modular e o frontend será um projeto separado. Essa opção reduz a complexidade operacional inicial e mantém responsabilidades bem definidas.
 
-A aplicação será multiusuário: cada pessoa poderá criar uma conta e administrar seus próprios recursos. O backend será responsável por autenticação, autorização e isolamento dos dados.
+A aplicação será multiusuário e terá uma área pública de notícias. Visitantes poderão consultar, pesquisar e filtrar notícias sem autenticação. Recursos personalizados serão protegidos e exigirão login. O backend será responsável por autenticação, autorização e isolamento dos dados.
 
 ## Tecnologias propostas
 | Componente | Tecnologia |
@@ -24,7 +24,11 @@ Versões exatas serão escolhidas na criação dos projetos, priorizando versõe
 ```text
 Navegador
   -> Frontend Next.js
+       -> área pública de notícias
+       -> área autenticada do usuário
   -> API REST Spring Boot
+       -> endpoints públicos: notícias, pesquisa e filtros
+       -> endpoints autenticados: conta, favoritos, monitores e notificações
        -> users / security
        -> news / sources
        -> monitoring
@@ -53,7 +57,14 @@ Navegador
 - dashboard: indicadores derivados dos dados persistidos.
 
 ## Comunicação entre frontend e backend
-O frontend Next.js consumirá a API REST do Spring Boot por HTTP e JSON. O frontend não acessará diretamente o PostgreSQL nem a NewsData.io. A API será documentada com OpenAPI/Swagger. Os contratos e endpoints serão detalhados em documento próprio.
+O frontend Next.js consumirá a API REST do Spring Boot por HTTP e JSON. O frontend não acessará diretamente o PostgreSQL nem a NewsData.io. A API terá operações públicas e operações protegidas por autenticação. Será documentada com OpenAPI/Swagger. Os contratos e endpoints serão detalhados em documento próprio.
+
+## Política de acesso
+- Público: listar notícias, consultar detalhes públicos, pesquisar e filtrar.
+- Autenticado: cadastro, perfil, favoritos, monitores, palavras-chave, histórico privado e preferências/notificações.
+- Administrativo: operações de administração e acompanhamento das coletas, protegidas por papel específico.
+
+A autorização será aplicada no backend. Identificadores enviados pelo cliente não serão considerados prova de propriedade. Endpoints públicos retornarão apenas campos destinados à consulta pública e nunca dados pessoais, configurações privadas ou informações operacionais sensíveis.
 
 ## Integração com provedores de notícias
 O módulo de coleta dependerá de um contrato interno `NewsProvider`. A implementação inicial será `NewsDataProvider`, responsável por conversar com a NewsData.io e converter sua resposta para um modelo interno independente do fornecedor. Outros provedores poderão implementar o mesmo contrato futuramente.
@@ -95,5 +106,4 @@ Integrações externas ficarão atrás de contratos internos. Serão configurado
 - Estratégia de autenticação entre frontend e backend.
 - Provedor de e-mail e política de retentativas.
 - Frequência de coleta compatível com o plano NewsData.io.
-- Política de acesso público às notícias e áreas que exigem conta.
 - Política de retenção e exclusão de dados.
