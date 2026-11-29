@@ -1,11 +1,11 @@
 # 6. Plano de desenvolvimento
 
 ## Estratégia
-O desenvolvimento será incremental. Cada etapa deverá produzir uma entrega verificável antes do início da seguinte.
+O desenvolvimento será incremental. Cada etapa deverá produzir uma entrega verificável antes do início da seguinte. A sustentabilidade financeira será tratada em paralelo ao desenvolvimento, sem antecipar despesas comerciais.
 
 ## Etapas
 ### Etapa 01 — Planejamento e documentação
-Entregas: visão geral, requisitos, regras de negócio, arquitetura, modelo conceitual e roadmap.
+Entregas: visão geral, requisitos, regras de negócio, arquitetura, modelo conceitual, roadmap e estratégia financeira inicial.
 Critério: documentos revisados e decisões iniciais registradas.
 
 ### Etapa 02 — Preparação do ambiente
@@ -40,6 +40,10 @@ Critério: indicadores correspondem aos dados persistidos.
 Entregas: testes, revisão de segurança, otimização, OpenAPI, Docker de produção, HTTPS, backup, deploy e verificação.
 Critério: aplicação implantada, documentada e testada.
 
+### Etapa 10 — Validação financeira e lançamento gradual
+Entregas: levantamento de custos fixos e variáveis, métricas de uso, orçamento mensal, pesquisa de interesse em recursos Premium, política comercial e análise dos termos dos provedores.
+Critério: decisão documentada sobre lançar ou não o Premium, com limites e preço sustentados por dados reais. A camada pública gratuita deve continuar funcional.
+
 ## Ordem sugerida de implementação
 1. Definir versões e criar esqueleto dos projetos.
 2. Criar PostgreSQL com Docker Compose.
@@ -57,6 +61,7 @@ Critério: aplicação implantada, documentada e testada.
 14. Criar agendamento e histórico de coletas.
 15. Criar dashboard.
 16. Finalizar testes e implantação.
+17. Medir custos, validar interesse e só então decidir a monetização.
 
 ## Definição de pronto
 - Atende ao requisito associado.
@@ -75,6 +80,7 @@ Critério: aplicação implantada, documentada e testada.
 | Dados incompletos | Campos opcionais e validação |
 | Indisponibilidade externa | Persistência local e tratamento de falhas |
 | Crescimento de escopo | Entregas incrementais e priorização |
+| Custos acima da receita | Medir custo por usuário, limitar consumo e adiar monetização até validar a margem |
 
 ## Evoluções futuras
-Outros provedores, notificações, exportação, regras avançadas, busca aprimorada e análise de tendências poderão ser avaliados após a versão inicial.
+Outros provedores, notificações, exportação, regras avançadas, busca aprimorada, relatórios e recursos analíticos poderão ser avaliados após a versão inicial.
