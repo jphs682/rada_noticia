@@ -1,6 +1,6 @@
 # 8. Decisões de produto e notificações
 
-Este documento registra as escolhas de produto aprovadas para orientar os requisitos, a arquitetura e a implementação do Radar de Notícias. Detalhes operacionais ainda pendentes estão identificados como decisões a validar.
+Este documento registra as escolhas de produto aprovadas para orientar os requisitos, a arquitetura e a implementação. Detalhes operacionais ainda pendentes estão identificados como decisões a validar.
 
 ## DEC-PROD-001 — Acesso individual
 **Escolha:** qualquer pessoa poderá criar uma conta individual.
@@ -14,8 +14,6 @@ Este documento registra as escolhas de produto aprovadas para orientar os requis
 - Senhas serão armazenadas somente como hash seguro.
 
 ### Ainda precisa ser definido
-- Quais páginas de notícias serão públicas para visitantes.
-- Quais funcionalidades exigirão autenticação.
 - Se o cadastro será aberto imediatamente ou sujeito a confirmação de e-mail.
 - Fluxo de recuperação e alteração de senha.
 
@@ -52,6 +50,35 @@ Na primeira versão, cada usuário poderá habilitar ou desabilitar os canais in
 - Regras de notícia, deduplicação e monitoramento não deverão depender do formato JSON de um provedor específico.
 - Novos provedores serão adicionados em etapas futuras, após avaliação de custo, qualidade, cobertura, limites e direitos de uso.
 
+## DEC-PROD-004 — Consulta pública e recursos personalizados autenticados
+**Escolha:** notícias poderão ser consultadas sem cadastro; funcionalidades personalizadas exigirão login.
+
+### Visitantes poderão
+- Listar notícias disponíveis.
+- Consultar detalhes públicos de uma notícia.
+- Pesquisar notícias.
+- Aplicar filtros públicos e navegar pelos resultados paginados.
+
+### Usuários autenticados poderão, além das funções públicas
+- Criar e gerenciar seus próprios monitoramentos e palavras-chave.
+- Favoritar e remover favoritos.
+- Consultar seu histórico privado de monitoramento.
+- Consultar e marcar notificações como lidas.
+- Configurar alertas internos e por e-mail.
+- Gerenciar os dados da própria conta.
+
+### Regras de segurança
+- Endpoints públicos retornarão somente dados destinados à consulta pública.
+- Recursos privados exigirão autenticação e autorização no backend.
+- O backend verificará a propriedade do recurso em toda operação; não confiará em IDs enviados pelo cliente.
+- Visitantes não poderão consultar dados pessoais, monitores, favoritos, notificações ou preferências de outros usuários.
+
+### Critérios de aceite
+- Uma pessoa sem conta consegue listar, pesquisar, filtrar e consultar notícias.
+- Uma pessoa sem conta não consegue criar monitores, favoritos ou acessar notificações.
+- Usuários autenticados só acessam seus próprios recursos privados.
+- A interface identifica claramente ações que exigem login e direciona o visitante ao cadastro ou à autenticação.
+
 ## Impactos no modelo de dados
 O modelo conceitual deverá contemplar:
 - Preferências de notificação por usuário.
@@ -59,18 +86,11 @@ O modelo conceitual deverá contemplar:
 - Entregas por canal com status e histórico de tentativas.
 - Restrições de unicidade para evitar notificações e entregas duplicadas.
 
-## Critérios de aceite
-- Uma conta não consegue consultar ou alterar monitores e favoritos de outra conta.
-- Um usuário consegue habilitar e desabilitar notificações internas e e-mail.
-- Uma correspondência cria a notificação interna sem depender do serviço de e-mail.
-- Falha de e-mail é registrada e não interrompe coleta ou monitoramento.
-- Reprocessar um evento não gera alertas duplicados.
-- A integração inicial usa NewsData.io por meio do adaptador definido.
-- O modelo interno permite adicionar outro provedor sem alterar os módulos centrais de notícias e monitoramento.
+A consulta pública de notícias não exige conta nem cria uma relação de propriedade entre visitante e notícia.
 
 ## Decisões ainda em aberto
-1. A navegação e consulta de notícias será pública ou exigirá login?
-2. O cadastro exigirá confirmação de e-mail?
-3. Os alertas serão imediatos na primeira versão ou haverá resumo periódico?
-4. Qual serviço de e-mail será utilizado?
-5. Qual política de retenção será aplicada às notificações e aos registros de entrega?
+1. O cadastro exigirá confirmação de e-mail?
+2. Os alertas serão imediatos na primeira versão ou haverá resumo periódico?
+3. Qual serviço de e-mail será utilizado?
+4. Qual política de retenção será aplicada às notificações e aos registros de entrega?
+5. Quais campos de notícia serão exibidos publicamente, respeitando o contrato e os direitos do provedor?
