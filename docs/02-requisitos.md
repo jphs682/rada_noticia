@@ -3,11 +3,12 @@
 ## Atores
 | Ator | Responsabilidade |
 |---|---|
-| Visitante | Acessa áreas públicas de notícias. |
-| Usuário | Gerencia favoritos e monitoramentos próprios. |
-| Administrador | Consulta recursos administrativos e operacionais. |
+| Visitante | Consulta áreas públicas de notícias, conforme política de acesso a ser definida. |
+| Usuário | Cria e gerencia a própria conta, favoritos, monitoramentos e preferências de notificação. |
+| Administrador | Gerencia recursos administrativos e operacionais, sem acesso irrestrito desnecessário a dados privados. |
 | Provedor externo | Disponibiliza dados de notícias. |
-| Agendador | Inicia coletas programadas. |
+| Agendador | Inicia coletas programadas e tarefas internas. |
+| Serviço de e-mail | Transporta mensagens de notificação por e-mail. |
 
 ## Requisitos funcionais
 | ID | Requisito | Prioridade |
@@ -20,22 +21,28 @@
 | RF-006 | Filtrar por metadados disponíveis. | Média |
 | RF-007 | Exibir fonte e link original. | Alta |
 | RF-008 | Paginar resultados. | Alta |
-| RF-009 | Cadastrar e autenticar usuários. | Alta |
-| RF-010 | Permitir favoritar e remover favoritos. | Média |
-| RF-011 | Criar, editar, pausar e excluir monitoramentos. | Alta |
-| RF-012 | Associar palavras-chave a monitoramentos. | Alta |
-| RF-013 | Relacionar notícias compatíveis aos monitoramentos. | Alta |
-| RF-014 | Consultar histórico de resultados. | Alta |
-| RF-015 | Executar coletas programadas. | Alta |
-| RF-016 | Registrar resultado e erros das coletas. | Alta |
-| RF-017 | Apresentar indicadores do sistema. | Média |
+| RF-009 | Permitir cadastro individual de usuários. | Alta |
+| RF-010 | Autenticar usuários com credenciais protegidas. | Alta |
+| RF-011 | Permitir favoritar e remover favoritos. | Média |
+| RF-012 | Criar, editar, pausar e excluir monitoramentos. | Alta |
+| RF-013 | Associar palavras-chave a monitoramentos. | Alta |
+| RF-014 | Relacionar notícias compatíveis aos monitoramentos. | Alta |
+| RF-015 | Consultar histórico de resultados de monitoramento. | Alta |
+| RF-016 | Executar coletas programadas. | Alta |
+| RF-017 | Registrar resultado e erros das coletas. | Alta |
+| RF-018 | Apresentar indicadores do sistema. | Média |
+| RF-019 | Gerar notificações internas para notícias correspondentes a monitoramentos. | Alta |
+| RF-020 | Enviar alertas por e-mail conforme preferências do usuário. | Alta |
+| RF-021 | Permitir configurar os canais de notificação. | Alta |
+| RF-022 | Consultar e marcar notificações internas como lidas. | Média |
+| RF-023 | Registrar tentativas e resultados de entrega de e-mail. | Alta |
 
 ## Requisitos não funcionais
 | ID | Requisito | Descrição |
 |---|---|---|
 | RNF-001 | Segurança | Segredos não devem ser versionados. |
-| RNF-002 | Segurança | Senhas devem ser armazenadas com hash seguro. |
-| RNF-003 | Autorização | Usuários só acessam seus recursos privados. |
+| RNF-002 | Segurança | Senhas devem ser armazenadas com hash seguro e algoritmo apropriado. |
+| RNF-003 | Autorização | Usuários só acessam e alteram seus recursos privados. |
 | RNF-004 | Validação | Entradas devem ser validadas no backend. |
 | RNF-005 | Desempenho | Consultas devem usar paginação e índices adequados. |
 | RNF-006 | Resiliência | Falhas externas não apagam dados locais. |
@@ -43,25 +50,36 @@
 | RNF-008 | Testabilidade | Regras e integrações devem ter testes automatizados. |
 | RNF-009 | Portabilidade | Ambiente local iniciado por Docker Compose. |
 | RNF-010 | Usabilidade | Interface responsiva e navegável por teclado. |
-| RNF-011 | Observabilidade | Coletas e falhas devem gerar logs sem segredos. |
+| RNF-011 | Observabilidade | Coletas, notificações e falhas devem gerar logs sem segredos. |
+| RNF-012 | Privacidade | Dados pessoais devem ser minimizados e protegidos. |
+| RNF-013 | Entrega | Falha no envio de e-mail não pode impedir a criação da notificação interna. |
 
 ## Regras de negócio
 - RN-001: notícia deve registrar provedor, fonte e URL original quando disponíveis.
 - RN-002: deduplicação considera identificador externo e, como alternativa, URL normalizada.
 - RN-003: uma notícia pode corresponder a vários monitoramentos.
 - RN-004: monitoramento pertence a um usuário.
-- RN-005: usuários só administram os próprios monitoramentos e favoritos.
+- RN-005: usuários só administram os próprios monitoramentos, favoritos e preferências.
 - RN-006: somente monitoramentos ativos participam de novas avaliações.
 - RN-007: uma notícia não pode ser associada duas vezes ao mesmo monitoramento.
 - RN-008: falha externa deve ser registrada sem apagar dados locais.
 - RN-009: a aplicação deve atribuir a publicação à fonte original.
 - RN-010: coletas respeitam limites e termos do provedor.
 - RN-011: correspondência inicial será textual e baseada em regras explícitas, não semântica.
+- RN-012: cada pessoa terá sua própria conta, identificada por e-mail único.
+- RN-013: permissões serão verificadas no backend em toda operação sobre recursos privados.
+- RN-014: uma correspondência válida poderá gerar uma notificação interna e, se habilitado, uma entrega por e-mail.
+- RN-015: a mesma notícia não deve gerar notificações duplicadas para o mesmo usuário e monitoramento.
+- RN-016: a falha no serviço de e-mail não remove a notificação interna nem invalida o resultado do monitoramento.
+- RN-017: o usuário poderá habilitar ou desabilitar os canais de notificação disponíveis.
+- RN-018: a primeira integração será NewsData.io; outros provedores poderão ser adicionados por adaptadores compatíveis com o contrato interno.
 
 ## Critérios de aceitação iniciais
 - Consultas válidas são normalizadas; erros são tratados e registrados.
 - Reprocessar a mesma resposta não cria duplicatas.
 - Listagens oferecem paginação.
-- Usuários não acessam recursos privados de terceiros.
+- Usuários não acessam recursos privados de terceiros, mesmo manipulando IDs ou requisições.
 - Notícias compatíveis aparecem nos monitoramentos corretos.
+- Uma correspondência gera no máximo uma notificação por usuário e monitoramento.
+- Desativar e-mail não impede a notificação interna, e falhas de e-mail não apagam notificações.
 - Dados locais continuam disponíveis durante falha externa.
