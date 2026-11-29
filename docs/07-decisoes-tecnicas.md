@@ -33,7 +33,7 @@ Decisão: utilizar Flyway para alterações do banco. Motivo: tornar a evoluçã
 Decisão: proteger credenciais, validar entradas, autorizar por recurso e testar acesso indevido. Motivo: incorporar segurança ao ciclo de desenvolvimento.
 
 ## DEC-011 — Acesso individual multiusuário
-Decisão: permitir que qualquer pessoa crie uma conta individual. Cada conta terá seus próprios monitoramentos, favoritos e preferências. O backend será responsável por aplicar isolamento e autorização em cada operação. A política de quais notícias serão públicas e quais áreas exigirão login ainda será detalhada.
+Decisão: permitir que qualquer pessoa crie uma conta individual. Cada conta terá seus próprios monitoramentos, favoritos e preferências. O backend será responsável por aplicar isolamento e autorização em cada operação. A política de quais notícias serão públicas e quais áreas exigirão login será detalhada nos requisitos de produto.
 
 ## DEC-012 — Alertas internos e por e-mail
 Decisão: oferecer notificações internas e alertas por e-mail. O usuário poderá configurar os canais. A criação da notificação interna será independente da entrega de e-mail, com registro de tentativas e falhas no envio.
@@ -43,6 +43,9 @@ Decisão: integrar inicialmente apenas NewsData.io, mantendo um contrato interno
 
 ## DEC-014 — Notificações idempotentes
 Decisão: impedir notificações repetidas para a mesma combinação de usuário, notícia e monitoramento. As entregas por canal também deverão evitar duplicidade em reprocessamentos.
+
+## DEC-015 — Modelo financeiro híbrido com prioridade de crescimento
+Decisão: preservar consulta pública gratuita e avaliar recursos avançados em um plano Premium. O objetivo financeiro é cobrir a operação e reinvestir em melhorias e expansão. Apoio voluntário e parcerias poderão apoiar as fases iniciais. A cobrança será gradual e dependerá da validação de demanda, custos reais e permissões contratuais dos provedores. Preços e limites ainda não estão aprovados.
 
 ## Pendências para validar
 - Versões exatas de Java, Spring Boot, Node.js e Next.js.
@@ -55,3 +58,5 @@ Decisão: impedir notificações repetidas para a mesma combinação de usuário
 - Hospedagem e estratégia de backup.
 - Regras de consentimento, descadastro e preferências de e-mail.
 - Licença do código.
+- Limites, preços e condições comerciais dos planos gratuito e Premium.
+- Orçamento operacional e métricas que definirão o momento de monetizar.
