@@ -5,7 +5,7 @@ O desenvolvimento será incremental. Cada etapa deverá produzir uma entrega ver
 
 ## Etapas
 ### Etapa 01 — Planejamento e documentação
-Entregas: visão geral, requisitos, regras de negócio, arquitetura, modelo conceitual, roadmap e estratégia financeira inicial.
+Entregas: visão geral, requisitos, regras de negócio, arquitetura, modelo conceitual, roadmap e estratégia financeira inicial, incluindo proposta dos planos Gratuito, Plus, Pro e Elite.
 Critério: documentos revisados e decisões iniciais registradas.
 
 ### Etapa 02 — Preparação do ambiente
@@ -41,8 +41,8 @@ Entregas: testes, revisão de segurança, otimização, OpenAPI, Docker de produ
 Critério: aplicação implantada, documentada e testada.
 
 ### Etapa 10 — Validação financeira e lançamento gradual
-Entregas: levantamento de custos fixos e variáveis, métricas de uso, orçamento mensal, pesquisa de interesse em recursos Premium, política comercial e análise dos termos dos provedores.
-Critério: decisão documentada sobre lançar ou não o Premium, com limites e preço sustentados por dados reais. A camada pública gratuita deve continuar funcional.
+Entregas: levantamento de custos fixos e variáveis, métricas de uso, orçamento mensal, pesquisa de interesse nos planos, validação dos limites Gratuito/Plus/Pro/Elite, política comercial e análise dos termos dos provedores.
+Critério: decisão documentada sobre lançar ou não os planos pagos, com preços e limites sustentados por dados reais. A camada pública gratuita deve continuar funcional.
 
 ## Ordem sugerida de implementação
 1. Definir versões e criar esqueleto dos projetos.
@@ -60,8 +60,9 @@ Critério: decisão documentada sobre lançar ou não o Premium, com limites e p
 13. Relacionar notícias aos monitoramentos.
 14. Criar agendamento e histórico de coletas.
 15. Criar dashboard.
-16. Finalizar testes e implantação.
-17. Medir custos, validar interesse e só então decidir a monetização.
+16. Modelar e implementar limites e permissões dos planos, com configuração centralizada.
+17. Finalizar testes e implantação.
+18. Medir custos, validar interesse e só então decidir o lançamento comercial.
 
 ## Definição de pronto
 - Atende ao requisito associado.
@@ -81,6 +82,7 @@ Critério: decisão documentada sobre lançar ou não o Premium, com limites e p
 | Indisponibilidade externa | Persistência local e tratamento de falhas |
 | Crescimento de escopo | Entregas incrementais e priorização |
 | Custos acima da receita | Medir custo por usuário, limitar consumo e adiar monetização até validar a margem |
+| Consumo excessivo em planos superiores | Cotas por plano, limites configuráveis, coleta compartilhada e monitoramento de custos |
 
 ## Evoluções futuras
 Outros provedores, notificações, exportação, regras avançadas, busca aprimorada, relatórios e recursos analíticos poderão ser avaliados após a versão inicial.

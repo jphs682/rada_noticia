@@ -45,7 +45,10 @@ Decisão: integrar inicialmente apenas NewsData.io, mantendo um contrato interno
 Decisão: impedir notificações repetidas para a mesma combinação de usuário, notícia e monitoramento. As entregas por canal também deverão evitar duplicidade em reprocessamentos.
 
 ## DEC-015 — Modelo financeiro híbrido com prioridade de crescimento
-Decisão: preservar consulta pública gratuita e avaliar recursos avançados em um plano Premium. O objetivo financeiro é cobrir a operação e reinvestir em melhorias e expansão. Apoio voluntário e parcerias poderão apoiar as fases iniciais. A cobrança será gradual e dependerá da validação de demanda, custos reais e permissões contratuais dos provedores. Preços e limites ainda não estão aprovados.
+Decisão: preservar consulta pública gratuita e avaliar recursos avançados em planos pagos. O objetivo financeiro é cobrir a operação e reinvestir em melhorias e expansão. Apoio voluntário e parcerias poderão apoiar as fases iniciais. A cobrança será gradual e dependerá da validação de demanda, custos reais e permissões contratuais dos provedores.
+
+## DEC-016 — Estrutura de quatro níveis de planos
+Decisão: adotar como estrutura comercial planejada os níveis Gratuito, Plus, Pro e Elite. Os preços mensais de referência são, respectivamente, R$ 0, R$ 14,90, R$ 24,90 e R$ 34,90. Os limites iniciais propostos são 3, 15, 40 e 100 monitoramentos; 5, 10, 15 e 20 palavras-chave por monitor; e cotas mensais de e-mail de 0, 30, 150 e 500. O Pro será apresentado como principal opção de custo-benefício, sem alegar popularidade antes de haver dados reais. Esses valores e limites foram aprovados para planejamento, mas só poderão ser lançados após validação de custos, demanda, capacidade técnica e permissões de uso dos dados. As notícias públicas básicas continuarão gratuitas.
 
 ## Pendências para validar
 - Versões exatas de Java, Spring Boot, Node.js e Next.js.
@@ -58,5 +61,5 @@ Decisão: preservar consulta pública gratuita e avaliar recursos avançados em 
 - Hospedagem e estratégia de backup.
 - Regras de consentimento, descadastro e preferências de e-mail.
 - Licença do código.
-- Limites, preços e condições comerciais dos planos gratuito e Premium.
+- Custo real de servir cada plano e limites finais de consumo.
 - Orçamento operacional e métricas que definirão o momento de monetizar.
