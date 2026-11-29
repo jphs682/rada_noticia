@@ -16,6 +16,7 @@ Aplicação web para agregação e monitoramento de notícias. O sistema reúne 
 - Cada usuário terá seus próprios monitoramentos, palavras-chave, favoritos e preferências.
 - Alertas por dois canais: notificações internas e e-mail, com preferências configuráveis.
 - A primeira integração será com NewsData.io; a arquitetura ficará preparada para outros provedores.
+- Modelo financeiro híbrido: consulta pública gratuita e recursos avançados Premium, após validação de custos e demanda.
 
 ## Stack proposta
 | Camada | Tecnologia |
@@ -42,6 +43,7 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 - [Roadmap](docs/06-roadmap.md)
 - [Decisões técnicas](docs/07-decisoes-tecnicas.md)
 - [Decisões de produto e notificações](docs/08-decisoes-produto-e-notificacoes.md)
+- [Sustentabilidade financeira](docs/09-sustentabilidade-financeira.md)
 
 ## Princípios
 1. Proteger credenciais e dados dos usuários.
@@ -51,6 +53,7 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 5. Desenvolver em etapas testáveis e documentadas.
 6. Garantir isolamento dos dados privados entre contas.
 7. Tratar notificações e e-mails como processos independentes da coleta de notícias.
+8. Crescer de forma sustentável, medindo custos antes de assumir despesas ou lançar planos pagos.
 
 ## Situação atual
 Etapa 01 — Planejamento e documentação. A implementação começará após a revisão dos requisitos, arquitetura e modelo de dados.
