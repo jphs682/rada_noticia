@@ -9,7 +9,14 @@ Aplicação web para agregação e monitoramento de notícias. O sistema reúne 
 - Pesquisar e filtrar publicações por assunto e metadados disponíveis.
 - Permitir que usuários criem monitoramentos por palavras-chave.
 - Relacionar notícias coletadas aos monitoramentos.
-- Oferecer favoritos, histórico e indicadores.
+- Oferecer favoritos, histórico, notificações e indicadores.
+
+## Direção do produto
+- Acesso individual: qualquer pessoa poderá criar uma conta.
+- Cada usuário terá seus próprios monitoramentos, palavras-chave, favoritos e preferências.
+- Alertas por dois canais: notificações internas e e-mail, com preferências configuráveis.
+- A primeira integração será com NewsData.io; a arquitetura ficará preparada para outros provedores.
+- Modelo financeiro híbrido: consulta pública gratuita e recursos avançados Premium, após validação de custos e demanda.
 
 ## Stack proposta
 | Camada | Tecnologia |
@@ -35,6 +42,8 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 - [Integração NewsData.io](docs/05-integracao-newsdata.md)
 - [Roadmap](docs/06-roadmap.md)
 - [Decisões técnicas](docs/07-decisoes-tecnicas.md)
+- [Decisões de produto e notificações](docs/08-decisoes-produto-e-notificacoes.md)
+- [Sustentabilidade financeira](docs/09-sustentabilidade-financeira.md)
 
 ## Princípios
 1. Proteger credenciais e dados dos usuários.
@@ -42,6 +51,9 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 3. Evitar consultas externas desnecessárias com persistência e cache.
 4. Respeitar limites, termos de uso e direitos das fontes.
 5. Desenvolver em etapas testáveis e documentadas.
+6. Garantir isolamento dos dados privados entre contas.
+7. Tratar notificações e e-mails como processos independentes da coleta de notícias.
+8. Crescer de forma sustentável, medindo custos antes de assumir despesas ou lançar planos pagos.
 
 ## Situação atual
 Etapa 01 — Planejamento e documentação. A implementação começará após a revisão dos requisitos, arquitetura e modelo de dados.
