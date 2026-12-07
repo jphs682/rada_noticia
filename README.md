@@ -54,6 +54,7 @@ Arquitetura inicial: monólito modular no backend, com frontend separado. Micros
 - [Decisões técnicas](docs/07-decisoes-tecnicas.md)
 - [Decisões de produto e notificações](docs/08-decisoes-produto-e-notificacoes.md)
 - [Sustentabilidade financeira e planos](docs/09-sustentabilidade-financeira.md)
+- [Painel administrativo](docs/10-painel-administrativo.md)
 
 ## Princípios
 1. Proteger credenciais e dados dos usuários.
